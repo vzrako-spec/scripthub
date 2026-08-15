@@ -1,10 +1,10 @@
 :root {
-  --bg: #0a0a0b;
-  --bg-raised: #131315;
-  --bg-card: #1c1c1f;
-  --bg-card-hover: #232327;
-  --border: #2a2a2e;
-  --border-soft: #1e1e21;
+  --bg: #141414;
+  --bg-raised: #1c1c1c;
+  --bg-card: #202020;
+  --bg-card-hover: #282828;
+  --border: #2f2f2f;
+  --border-soft: #232323;
   --text: #f2f2f3;
   --text-dim: #8f8f96;
   --text-faint: #5c5c62;
@@ -55,7 +55,7 @@ html, body {
   flex-wrap: wrap;
   position: sticky;
   top: 0;
-  background: rgba(10, 10, 11, 0.92);
+  background: rgba(20, 20, 20, 0.92);
   backdrop-filter: blur(6px);
   z-index: 10;
 }
