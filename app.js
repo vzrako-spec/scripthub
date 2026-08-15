@@ -25,6 +25,7 @@
     gridStatus: document.getElementById("gridStatus"),
     loadMoreBtn: document.getElementById("loadMoreBtn"),
     toast: document.getElementById("toast"),
+    toastText: document.getElementById("toastText"),
     cardTemplate: document.getElementById("cardTemplate"),
   };
 
@@ -65,7 +66,7 @@
 
   let toastTimer;
   function showToast(msg) {
-    els.toast.textContent = msg;
+    els.toastText.textContent = msg;
     els.toast.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2400);
