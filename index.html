@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Script Hub</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" class="icon"><path d="M21 21l-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <input type="text" id="searchInput" placeholder="Search scripts or games..." autocomplete="off" />
+    </div>
+
+    <div class="filters" id="filterChips">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="free">Free</button>
+      <button class="chip" data-filter="paid">Paid</button>
+      <button class="chip" data-filter="verified">Trusted</button>
+      <button class="chip" data-filter="key">Key</button>
+      <button class="chip" data-filter="universal">Universal</button>
+    </div>
+
+    <select id="sortSelect" class="sort-select">
+      <option value="views">Most Viewed</option>
+      <option value="createdAt">Newest</option>
+      <option value="likeCount">Most Liked</option>
+    </select>
+  </header>
+
+  <main class="content">
+
+    <section class="featured-section">
+      <div class="section-head">
+        <h2 class="section-title">Featured Scripts</h2>
+      </div>
+      <div class="featured-row" id="featuredRow">
+        <div class="skeleton-row" id="featuredSkeleton"></div>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div class="section-head">
+        <h2 class="section-title" id="resultsTitle">All Scripts</h2>
+        <span class="results-count" id="resultsCount"></span>
+      </div>
+
+      <div class="grid" id="scriptGrid"></div>
+
+      <div class="grid-status" id="gridStatus"></div>
+
+      <button class="load-more" id="loadMoreBtn" hidden>Load More</button>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<template id="cardTemplate">
+  <article class="card">
+    <div class="card-thumb">
+      <img class="card-img" loading="lazy" alt="" />
+      <div class="badges"></div>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title"></h3>
+      <p class="card-game"></p>
+      <div class="card-meta">
+        <span class="meta-item meta-views">
+          <svg viewBox="0 0 24 24" class="icon-sm"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="meta-views-num"></span>
+        </span>
+        <span class="meta-item meta-likes">
+          <svg viewBox="0 0 24 24" class="icon-sm"><path d="M7 10v11M2 13v6a2 2 0 0 0 2 2h12.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 18 10h-5.5l1-5.5A1.5 1.5 0 0 0 12 3L7 10H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="meta-likes-num"></span>
+        </span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-primary" data-action="get">Get Script</button>
+        <button class="btn-icon" data-action="copy" title="Copy raw script">
+          <svg viewBox="0 0 24 24" class="icon-sm"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </div>
+    </div>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
